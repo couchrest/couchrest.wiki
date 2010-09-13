@@ -18,7 +18,7 @@ Load all documents that have the "couchrest-type" field equal to Post
 
 <pre>
 @all_posts = Post.all
-puts @all_posts.inspect
+p @all_posts
 </pre>
 
 h2. Count
@@ -36,7 +36,7 @@ Load the first document that have the "couchrest-type" field equal to Post
 
 <pre>
 @first_post = Post.first
-puts @first_post.inspect
+p @first_post
 </pre>
 
 h2. Get
@@ -46,11 +46,11 @@ Load a document from the database by id
 <pre>
 #No exceptions will be raised if the document isn't found
 @post = Post.get("some_doc_id")
-puts @post.inspect
+p @post
 
 #An exception will be raised if the document isn't found
 @post = Post.get!("some_doc_id")
-puts @post.inspect
+p @post
 </pre>
 
 h2. Using Views
@@ -62,9 +62,9 @@ See couchrest/mixins/views.rb for more details
 @posts = Post.by_title
 puts "#{@posts.count} posts was found"
 puts
-puts @posts.inspect
+p @posts
 
 #Load all documents that have the "couchrest-type" field equal to Post and "a specific title"
 @posts = Post.by_title(:key => "A specific title")
-puts @posts.inspect
+p @posts
 </pre>
