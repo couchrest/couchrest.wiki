@@ -1,5 +1,6 @@
 CouchDB ships with basic authentication that compares user credentials to Admin accounts. See "Security_Features_Overview":http://wiki.apache.org/couchdb/Security_Features_Overview to more details.
 
 If you are using CouchDB authentication you can add your access credentials into the url and the CouchRest will work fine. Example:
-
-      CouchRest.database!("http://admin:admin@127.0.0.1:5984/couchrest-test")
+<pre>
+CouchRest.database!("http://admin:admin@127.0.0.1:5984/couchrest-test")
+</pre>
