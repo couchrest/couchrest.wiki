@@ -2,3 +2,4 @@
 # "CouchRest Authentication":http://wiki.github.com/couchrest/couchrest/couchrest-authentication
 # "Couchrest Core":http://wiki.github.com/couchrest/couchrest/couchrest-core
 # "CouchRest::ExtendedDocument":http://wiki.github.com/couchrest/couchrest/couchrestextendeddocument
+# "CouchRest::ExtendedDocument - Basic Queries":http://wiki.github.com/couchrest/couchrest/couchrestextendeddocument-basic-queries
