@@ -1,3 +1,1 @@
-This is a forked repository. Have a look at
-        "mattetti's couchrest wiki":/mattetti/couchrest
-        for more information.
+h1. "CouchRest Authentication":http://wiki.github.com/couchrest/couchrest/couchrest-authentication
