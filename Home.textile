@@ -1,2 +1,3 @@
 # "Installing":http://wiki.github.com/couchrest/couchrest/installing
 # "CouchRest Authentication":http://wiki.github.com/couchrest/couchrest/couchrest-authentication
+# "Couchrest Core":http://wiki.github.com/couchrest/couchrest/couchrest-core
