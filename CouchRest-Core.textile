@@ -1,6 +1,7 @@
 h2. Examples (CouchRest Core)
 
 Quick Start:
+
 <pre>
     # with !, it creates the database if it doesn't already exist
     @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
@@ -8,7 +9,9 @@ Quick Start:
     doc = @db.get(response['id'])
     puts doc.inspect
 </pre>
+
 Bulk Save:
+
 <pre>
     @db.bulk_save([
         {"wild" => "and random"},
@@ -18,7 +21,9 @@ Bulk Save:
     # returns ids and revs of the current docs
     puts @db.documents.inspect 
 </pre>
+
 Creating and Querying Views:
+
 <pre>
     @db.save_doc({
       "_id" => "_design/first", 
