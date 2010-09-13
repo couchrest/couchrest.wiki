@@ -1,1 +1,2 @@
+h1. "Installing":http://wiki.github.com/couchrest/couchrest/installing
 h1. "CouchRest Authentication":http://wiki.github.com/couchrest/couchrest/couchrest-authentication
