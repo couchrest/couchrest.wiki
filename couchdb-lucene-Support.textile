@@ -15,7 +15,7 @@ The search method will return the search results array that is returned from cou
 
 h2. Paginating over search results
 
-The paginated_each method available to all children of ExtendedDocument is able to paginate over search results in addition to view results.  The paginated_each method takes a hash of options that tell the method how to behave.  For searching, there are several required parameters:
+The paginated_each method available to all children of ExtendedDocument is able to paginate over search results in addition to view results.  The paginated_each method takes a hash of options that tell the method how to behave.  For searching, there are three required parameters:
 
 <pre>
 :design_doc - The name of the design document containing your search index functions
