@@ -36,7 +36,7 @@ Check spec/couchrest/more and spec/fixtures/more for more examples
 
       timestamps!
 
-      save_callback :before, :generate_slug_from_title
+      set_callback :save, :before, :generate_slug_from_title
 
       def generate_slug_from_title
         self['slug'] = title.downcase.gsub(/[^a-z0-9]/,'-').squeeze('-').gsub(/^\-|\-$/,'') if new?
