@@ -14,7 +14,7 @@ end
 
 h2. By All
 
-Load all documents that have the "couchrest-type" field equal to Post.
+Load all documents that have the "couchrest-type" field equal to Post
 
 <pre>
 @all_posts = Post.all
@@ -23,7 +23,7 @@ puts @all_posts.inspect
 
 h2. Count
 
-Returns the number of documents that have the "couchrest-type" field equal to Post.
+Returns the number of documents that have the "couchrest-type" field equal to Post
 
 <pre>
 @count_posts = Post.count
@@ -32,7 +32,7 @@ puts @count_posts
 
 h2. First
 
-Load the first document that have the "couchrest-type" field equal to Post.
+Load the first document that have the "couchrest-type" field equal to Post
 
 <pre>
 @first_post = Post.first
@@ -58,13 +58,13 @@ h2. Using Views
 See couchrest/mixins/views.rb for more details
 
 <pre>
-#Load all documents that have the "couchrest-type" field equal to Post and field title.
+#Load all documents that have the "couchrest-type" field equal to Post and field title
 @posts = Post.by_title
 puts "#{@posts.count} posts was found"
 puts
 puts @posts.inspect
 
-#Load all documents that have the "couchrest-type" field equal to Post and "a specific title".
+#Load all documents that have the "couchrest-type" field equal to Post and "a specific title"
 @posts = Post.by_title(:key => "A specific title")
 puts @posts.inspect
 </pre>
