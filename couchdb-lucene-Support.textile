@@ -6,7 +6,7 @@ h2. Searching a database
 
 The Database class has a search method that can be used to search document content.  The search method takes two parameters: the name of the search document and index function, and any parameters to be passed along to couchdb-lucene for executing the search.
 
-For example, if my search document is located at '_design/search', my index function as named 'people', and I wanted to search for people who's name started with a "J", I would do the following:
+For example, if my search document is located at '_design/search', my index function as named 'people', and I wanted to search for people whose name started with a "J", I would do the following:
 <pre>
 @database.search('search/people', :q => 'name:J*')
 </pre>
