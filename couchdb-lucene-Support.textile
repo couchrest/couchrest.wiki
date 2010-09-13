@@ -1,0 +1,35 @@
+h2. couchdb-lucene Support
+
+CouchRest has built-in support for searching a database using "couchdb-lucene":http://github.com/rnewson/couchdb-lucene.  <strong>Please see the "couchdb-lucene":http://github.com/rnewson/couchdb-lucene project documentation for information on how to setup couchdb-lucene, how to index your CouchDB documents for searching, how to issue search requests, and how to interpret search results.</strong>
+
+h2. Searching a database
+
+The Database class has a search method that can be used to search document content.  The search method takes two parameters: the name of the search document and index function, and any parameters to be passed along to couchdb-lucene for executing the search.
+
+For example, if my search document is located at '_design/search', my index function as named 'people', and I wanted to search for people who's name started with a "J", I would do the following:
+<pre>
+@database.search('search/people', :q => 'name:J*')
+</pre>
+
+The search method will return the search results array that is returned from couchdb-lucene.
+
+h2. Paginating over search results
+
+The paginated_each method available to all children of ExtendedDocument is able to paginate over search results in addition to view results.  The paginated_each method takes a hash of options that tell the method how to behave.  For searching, there are several required parameters:
+
+<pre>
+:design_doc - The name of the design document containing your search index functions
+:view_name - The name of the search index function you would like to execute
+:search - Must be 'true' to indicate that you will be paginating over search results, and not view results
+</pre>
+
+In addition the required parameters listed above, you must also include the couchdb-lucene search parameters necessary to carry out your search, and any pagination options (:page and :per_page).
+
+For example, lets say I have a large database of cats.  The design document containing my search index functions is named "search", and I have an index function named "cats" that indexes the cat names. If I wanted to paginate over the cats with names that begin with "S", I could do the following:
+
+<pre>
+Cat.paginated_each(:design_doc => "search", :view_name => "cats",
+     :q => 'name:S*', :search => true, :include_docs => true, :per_page => 3) do |cat|
+   # Do something with cat
+end 
+</pre>
