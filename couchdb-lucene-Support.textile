@@ -23,9 +23,9 @@ The paginated_each method available to all children of ExtendedDocument is able 
 :search - Must be 'true' to indicate that you will be paginating over search results, and not view results
 </pre>
 
-In addition the required parameters listed above, you must also include the couchdb-lucene search parameters necessary to carry out your search, and any pagination options (:page and :per_page).
+In addition the required parameters listed above, you must also include the couchdb-lucene search parameters necessary to execute your search, and any pagination options (:page and :per_page).
 
-For example, lets say I have a large database of cats.  The design document containing my search index functions is named "search", and I have an index function named "cats" that indexes the cat names. If I wanted to paginate over the cats with names that begin with "S", I could do the following:
+For example, let's say I have a large database of cats.  The design document containing my search index functions is named "search", and I have an index function named "cats" that indexes the cat names. If I wanted to paginate over the cats with names that begin with "S", I could do the following:
 
 <pre>
 Cat.paginated_each(:design_doc => "search", :view_name => "cats",
@@ -33,3 +33,5 @@ Cat.paginated_each(:design_doc => "search", :view_name => "cats",
    # Do something with cat
 end 
 </pre>
+
+The above code will execute several search requests, each returning 3 cats at a time, until there are no more cats whose name start with an "S".
