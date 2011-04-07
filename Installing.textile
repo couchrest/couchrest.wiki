@@ -1,7 +1,0 @@
-<b>Note: CouchRest only support CouchDB 0.9.0 or newer.</b>
-
-h2. Easy Install
-
-<pre>
-$ sudo gem install couchrest
-</pre>
