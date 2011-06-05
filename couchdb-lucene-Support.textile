@@ -8,7 +8,7 @@ The Database class has a search method that can be used to search document conte
 
 For example, if my search document is located at '_design/search', my index function as named 'people', and I wanted to search for people whose name started with a "J", I would do the following:
 <pre>
-@database.search('search/people', :q => 'name:J*')
+@database.search('_design/search/people', :q => 'name:J*')
 </pre>
 
 The search method will return the search results array that is returned from couchdb-lucene.
