@@ -1,18 +1,17 @@
-
 ## Connecting
 
 ```ruby
+    require 'couchrest'
     @db = CouchRest.database("http://127.0.0.1:5984/couchrest-test")
-    
 ```
 
-CouchRest.database! creates the database if it doesn't already
+`CouchRest.database!` creates the database if it doesn't already
 
 ```ruby
     @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
 ```
 
-## Creating, saving, and fetching Documents
+## Creating, Saving, and Fetching Documents
 
 ```ruby
     # create
@@ -32,7 +31,44 @@ CouchRest.database! creates the database if it doesn't already
     # => "2-3b067cc9f01fdf25814445088403382c" <- notice it modified the doc _rev
 ```
 
-## Manipulating a CouchRest::Document helper methods
+## Attachments
+
+```ruby
+    contents = "<html><body>If you're happy and you know it, clap your hands.</body></html>"
+    @db.put_attachment(doc, "happy.html", contents, :content_type => "text/html")
+    # => {"ok"=>true, "id"=>"e0d70033da0fad3707fed320bd7e0770", "rev"=>"2-20635570c75e8b20f7a73fd1538f318d"}
+    
+    # The document is not updated automatically with the attachment information
+    pp doc.to_hash
+    # {"_id"=>"e0d70033da0fad3707fed320bd7e0770",
+    #  "_rev"=>"1-cbb61d1f90f7c01b273737702265b6c8",
+    #  "key"=>"value",
+    #  "another key"=>"another value"}
+    
+    # If you try to fetch the attachment without getting the new state of the document, you will fail
+    
+    @db.fetch_attachment(doc, "happy.html")
+    # => RestClient::ResourceNotFound: 404 Resource Not Found: {"error":"not_found","reason":"Document is missing attachment"}
+    
+    updated_doc = @db.get(doc["_id"])
+    pp updated_doc.to_hash
+    # {"_id"=>"e0d70033da0fad3707fed320bd7e0770",
+    #  "_rev"=>"2-20635570c75e8b20f7a73fd1538f318d",
+    #  "key"=>"value",
+    #  "another key"=>"another value",
+    #  "_attachments"=>
+    #   {"happy.html"=>
+    #     {"content_type"=>"text/html",
+    #      "revpos"=>2,
+    #      "digest"=>"md5-q3MreM1aJgfSLHGrJLdg4g==",
+    #      "length"=>75,
+    #      "stub"=>true}}}
+    
+    @db.fetch_attachment(updated_doc, "happy.html")
+    => "<html><body>If you're happy and you know it, clap your hands.</body></html>"
+```
+
+## Manipulating a CouchRest::Document Helper Methods
 
 ### #to_json
 
@@ -51,85 +87,6 @@ CouchRest.database! creates the database if it doesn't already
     #  "another key"=>"another value"}
 ```
     
-### #save
-
-```ruby
-    doc["_rev"]
-    # => "1-cbb61d1f90f7c01b273737702265b6c8"
-    
-    doc["another key"] = "boogie"
-    doc.save
-    # => true
-    
-    # The _rev is automatically updated
-    doc["_rev"]
-    # => "2-3b067cc9f01fdf25814445088403382c"
-```
-
-## Bulk Save:
-
-```ruby
-    pp @db.bulk_save([
-      {"wild" => "and random"},
-      {"mild" => "yet local"},
-      {"another" => ["set","of","keys"]}
-    ])
-    # [{"id"=>"e0d70033da0fad3707fed320bd5e5b5e",
-    #   "rev"=>"1-ba668e67fa88ff8c39bb26f0023f5006"},
-    #  {"id"=>"e0d70033da0fad3707fed320bd5e51fa",
-    #   "rev"=>"1-8b763b91759b1db7cd9683eb5290b6a9"},
-    #  {"id"=>"e0d70033da0fad3707fed320bd5e4a72",
-    #   "rev"=>"1-9357f0bc3307f4e1391b82b263be637c"}]
-```
-
-## Creating and Querying Views:
-
-```ruby
-    @db.save_doc({
-      "_id" => "_design/first", 
-      :views => {
-        :test => {
-          :map => "function(doc){for(var w in doc){ if(!w.match(/^_/))emit(w,doc[w])}}"
-          }
-        }
-      })
-    puts @db.view('first/test')['rows'].inspect 
-```
-## Connecting
-
-```ruby
-    @db = CouchRest.database("http://127.0.0.1:5984/couchrest-test")
-    
-    # CouchRest.database! creates the database if it doesn't already
-    @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
-```
-
-## Fetching Documents
-
-```ruby
-    response = @db.save_doc({:key => 'value', 'another key' => 'another value'})
-    # => {"ok"=>true, "id"=>"e0d70033da0fad3707fed320bd5e5de2", "rev"=>"1-cbb61d1f90f7c01b273737702265b6c8"}
-    
-    doc = @db.get(response['id'])
-    # => #<CouchRest::Document _id: "e0d70033da0fad3707fed320bd5e5de2", _rev: "1-cbb61d1f90f7c01b273737702265b6c8", key: "value", another key: "another value">
-```
-
-## Manipulating a CouchRest::Document helper methods
-
-### #to_json, #to_hash
-
-```ruby
-    doc.to_json
-    # => "{\"_id\":\"e0d70033da0fad3707fed320bd5e5de2\",\"_rev\":\"1-cbb61d1f90f7c01b273737702265b6c8\",\"key\":\"value\",\"another key\":\"another value\"}"
-    
-    pp doc.to_hash
-    # {"_id"=>"e0d70033da0fad3707fed320bd5e5de2",
-    #  "_rev"=>"1-cbb61d1f90f7c01b273737702265b6c8",
-    #  "key"=>"value",
-    #  "another key"=>"another value"}
-    
-```
-
 ### #save
 
 ```ruby
