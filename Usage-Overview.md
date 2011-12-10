@@ -95,12 +95,6 @@ Option 2: Use the delete_attachment method
 ```ruby
     @db.delete_attachment(doc, "happy.html")
     # => {"ok"=>true, "id"=>"e0d70033da0fad3707fed320bd7df13c", "rev"=>"3-d81116a00196640df650e77c42459969"}
-
-    Note it doesn't 
-
-```ruby
-    require 'couchrest'
-    @db = CouchRest.database("http://127.0.0.1:5984/couchrest-test")
 ```
 
 ## Manipulating a CouchRest::Document Helper Methods
