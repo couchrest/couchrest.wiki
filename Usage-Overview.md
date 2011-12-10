@@ -11,6 +11,12 @@
     @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
 ```
 
+If you require authentication, include the credentials in the URL as follows:
+
+```ruby
+    @db = CouchRest.database("http://user:password@127.0.0.1:5984/couchrest-test")
+```
+
 ## Creating, Saving, and Fetching Documents
 
 ```ruby
