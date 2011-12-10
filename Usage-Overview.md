@@ -103,12 +103,6 @@ Option 2: Use the delete_attachment method
     @db = CouchRest.database("http://127.0.0.1:5984/couchrest-test")
 ```
 
-`CouchRest.database!` creates the database if it doesn't already
-
-```ruby
-    @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
-```
-
 ## Manipulating a CouchRest::Document Helper Methods
 
 ### #to_json
