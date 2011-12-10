@@ -166,3 +166,5 @@ Option 2: Use the delete_attachment method
       })
     puts @db.view('first/test')['rows'].inspect 
 ```
+
+**Note**: You must be authenticated as an admin to create design documents.
