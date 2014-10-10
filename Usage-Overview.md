@@ -5,7 +5,7 @@
     @db = CouchRest.database("http://127.0.0.1:5984/couchrest-test")
 ```
 
-`CouchRest.database!` creates the database if it doesn't already
+`CouchRest.database!` creates the database if it doesn't already exist:
 
 ```ruby
     @db = CouchRest.database!("http://127.0.0.1:5984/couchrest-test")
