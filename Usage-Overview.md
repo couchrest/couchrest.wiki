@@ -166,5 +166,11 @@ Option 2: Use the delete_attachment method
       })
     puts @db.view('first/test')['rows'].inspect 
 ```
+## Replication:
+
+```ruby
+    @db.replicate_to(@other_db)
+```
+
 
 **Note**: You must be authenticated as an admin to create design documents.
